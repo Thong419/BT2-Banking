@@ -1,0 +1,50 @@
+# Training Configuration
+
+# Dataset
+dataset:
+  name: banking77
+  sample_size: 500 # Sample size (adjust based on resources)
+  train_ratio: 0.8
+  val_ratio: 0.1
+  test_ratio: 0.1
+  random_seed: 42
+
+# Model
+model:
+  base_model: "unsloth/mistral-7b" # or other supported model
+  max_seq_length: 512
+  dtype: "float16" # Use float16 for memory efficiency
+
+# Training hyperparameters
+training:
+  batch_size: 4
+  gradient_accumulation_steps: 1
+  learning_rate: 5e-5
+  num_epochs: 3
+  warmup_ratio: 0.1
+  weight_decay: 0.01
+  max_grad_norm: 1.0
+  optimizer: "adamw_8bit" # Unsloth's 8-bit optimizer
+  scheduler: "linear"
+
+# LoRA configuration
+lora:
+  r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  target_modules: ["q_proj", "v_proj"]
+  bias: "none"
+
+# Output
+output:
+  output_dir: "./checkpoints"
+  save_strategy: "epoch"
+  save_total_limit: 2
+  logging_steps: 10
+  eval_steps: 50
+
+# Preprocessing
+preprocessing:
+  lowercase: true
+  remove_special_chars: false
+  remove_stopwords: false

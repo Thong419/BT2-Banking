@@ -1,0 +1,24 @@
+# Inference Configuration
+
+model:
+  checkpoint_path: "./checkpoints/final_model" # Path to saved model checkpoint
+  model_name: "unsloth/mistral-7b"
+  max_seq_length: 512
+  dtype: "float16"
+
+inference:
+  batch_size: 1
+  device: "cuda" # "cuda" or "cpu"
+  temperature: 0.1
+  top_p: 0.9
+
+# Label mapping
+labels:
+  id2label: {} # Will be loaded from checkpoint
+  label2id: {} # Will be loaded from checkpoint
+
+# Tokenizer
+tokenizer:
+  truncation: true
+  padding: "max_length"
+  return_tensors: "pt"
